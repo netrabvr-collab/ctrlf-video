@@ -1,0 +1,16 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: vidsearch-db
+    environment:
+      POSTGRES_USER: vidsearch
+      POSTGRES_PASSWORD: vidsearch
+      POSTGRES_DB: vidsearch
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+volumes:
+  pgdata:
